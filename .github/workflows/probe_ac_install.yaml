@@ -1,0 +1,29 @@
+name: Probe AC install
+on:
+  push:
+    branches:
+      - probe-ac-install
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install the New Relic CLI and Agent Control with debug logging
+        env:
+          NEW_RELIC_LICENSE_KEY: ${{ secrets.TEST_OHI_NR_LICENSE_KEY }}
+          NEW_RELIC_API_KEY: ${{ secrets.TEST_OHI_NR_API_KEY }}
+          NEW_RELIC_ACCOUNT_ID: ${{ secrets.TEST_OHI_NR_ACCOUNT_ID }}
+          NEW_RELIC_REGION: STAGING
+          NEW_RELIC_CLI_SKIP_CORE: "1"
+          NEW_RELIC_AGENT_CONTROL_FLEET_ENABLED: "false"
+          NEW_RELIC_CLI_LOG_LEVEL: debug
+        run: |
+          echo "license key length: ${#NEW_RELIC_LICENSE_KEY}, api key length: ${#NEW_RELIC_API_KEY}, account id length: ${#NEW_RELIC_ACCOUNT_ID}"
+          curl -Ls https://download.newrelic.com/install/newrelic-cli/scripts/install.sh | bash
+          sudo -E /usr/local/bin/newrelic install -n agent-control --debug 2>&1 | tail -n 150 || true
+          echo "newrelic exit: ${PIPESTATUS[0]}"
+          echo "=== AC config dir"; sudo ls -la /etc/newrelic-agent-control/local-data/agent-control 2>&1 || true
+          echo "=== CLI logs"
+          for f in $(sudo find / -name 'newrelic-cli*.log' -not -path '/proc/*' 2>/dev/null); do echo "--- $f"; sudo tail -n 120 "$f"; done
