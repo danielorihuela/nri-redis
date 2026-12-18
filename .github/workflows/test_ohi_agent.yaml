@@ -1,0 +1,39 @@
+name: Test OHI agent
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-ohi-agent-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Build the package with the binary at the archive root
+        run: |
+          mkdir -p "$RUNNER_TEMP/package"
+          go build -o "$RUNNER_TEMP/package/nri-redis" ./src
+          tar -C "$RUNNER_TEMP/package" -czf "$RUNNER_TEMP/nri-redis.tar.gz" .
+
+      - uses: newrelic/newrelic-agent-control/.github/actions/test-ohi-agent@0bb1801cf412bea30b79f22af4206374c53c44fa # main
+        with:
+          agent-type-file: .fleetControl/agentControl/linux.yml
+          package-file: ${{ runner.temp }}/nri-redis.tar.gz
+          config-file: .github/ohi-agent-test/config.yml
+          nrql-assertion: SELECT * FROM RedisSample WHERE `test.id` = '{{test_id}}' LIMIT 1
+          nr-license-key: ${{ secrets.TEST_OHI_NR_LICENSE_KEY }}
+          nr-api-key: ${{ secrets.TEST_OHI_NR_API_KEY }}
+          nr-account-id: ${{ secrets.TEST_OHI_NR_ACCOUNT_ID }}

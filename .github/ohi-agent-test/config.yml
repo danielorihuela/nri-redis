@@ -1,0 +1,10 @@
+config:
+  integrations:
+    - name: nri-redis
+      interval: 15s
+      env:
+        METRICS: true
+        HOSTNAME: localhost
+        PORT: 6379
+        REMOTE_MONITORING: true
+        USE_UNIX_SOCKET: false
