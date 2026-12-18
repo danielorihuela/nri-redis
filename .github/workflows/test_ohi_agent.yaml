@@ -40,3 +40,4 @@ jobs:
           nr-license-key: ${{ secrets.TEST_OHI_NR_LICENSE_KEY }}
           nr-api-key: ${{ secrets.TEST_OHI_NR_API_KEY }}
           nr-account-id: ${{ secrets.TEST_OHI_NR_ACCOUNT_ID }}
+          nr-region: staging
