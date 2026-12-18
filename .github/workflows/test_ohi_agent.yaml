@@ -31,7 +31,7 @@ jobs:
           go build -o "$RUNNER_TEMP/package/nri-redis" ./src
           tar -C "$RUNNER_TEMP/package" -czf "$RUNNER_TEMP/nri-redis.tar.gz" .
 
-      - uses: newrelic/newrelic-agent-control/.github/actions/test-ohi-agent@a5e92644c92d5193a1967940eca65d1d51609712 # fix/agent-versions-load-repository
+      - uses: newrelic/newrelic-agent-control/.github/actions/test-ohi-agent@f2823f0187be0469dfd56f38f95acbb85d073bbf # fix/agent-versions-load-repository
         with:
           agent-type-file: .fleetControl/agentControl/linux.yml
           package-file: ${{ runner.temp }}/nri-redis.tar.gz
