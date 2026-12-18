@@ -2,6 +2,9 @@ name: Test OHI agent
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - test-ohi-agent-workflow
 
 permissions:
   contents: read
