@@ -15,7 +15,7 @@ jobs:
           NEW_RELIC_LICENSE_KEY: ${{ secrets.TEST_OHI_NR_LICENSE_KEY }}
           NEW_RELIC_API_KEY: ${{ secrets.TEST_OHI_NR_API_KEY }}
           NEW_RELIC_ACCOUNT_ID: ${{ secrets.TEST_OHI_NR_ACCOUNT_ID }}
-          NEW_RELIC_REGION: STAGING
+          NEW_RELIC_REGION: US
           NEW_RELIC_CLI_SKIP_CORE: "1"
           NEW_RELIC_AGENT_CONTROL_FLEET_ENABLED: "false"
           NEW_RELIC_CLI_LOG_LEVEL: debug
@@ -29,7 +29,7 @@ jobs:
             NEW_RELIC_ACCOUNT_ID="$NEW_RELIC_ACCOUNT_ID" \
             NEW_RELIC_AUTH_PROVISIONED_CLIENT_ID= \
             NEW_RELIC_AUTH_PRIVATE_KEY_PATH= \
-            NEW_RELIC_REGION=STAGING \
+            NEW_RELIC_REGION=US \
             NR_CLI_FLEET_ID= \
             NEW_RELIC_AGENT_CONTROL_FLEET_ENABLED=false \
             NEW_RELIC_CLI_LOG_LEVEL=debug \
