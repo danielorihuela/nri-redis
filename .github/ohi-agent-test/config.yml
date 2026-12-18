@@ -1,4 +1,4 @@
-config:
+configa:
   integrations:
     - name: nri-redis
       interval: 15s
