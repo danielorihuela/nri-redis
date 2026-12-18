@@ -22,7 +22,18 @@ jobs:
         run: |
           echo "license key length: ${#NEW_RELIC_LICENSE_KEY}, api key length: ${#NEW_RELIC_API_KEY}, account id length: ${#NEW_RELIC_ACCOUNT_ID}"
           curl -Ls https://download.newrelic.com/install/newrelic-cli/scripts/install.sh | bash
-          sudo -E /usr/local/bin/newrelic install -n agent-control --debug 2>&1 | tail -n 150 || true
+          sudo \
+            NEW_RELIC_CLI_SKIP_CORE=1 \
+            NEW_RELIC_LICENSE_KEY="$NEW_RELIC_LICENSE_KEY" \
+            NEW_RELIC_API_KEY="$NEW_RELIC_API_KEY" \
+            NEW_RELIC_ACCOUNT_ID="$NEW_RELIC_ACCOUNT_ID" \
+            NEW_RELIC_AUTH_PROVISIONED_CLIENT_ID= \
+            NEW_RELIC_AUTH_PRIVATE_KEY_PATH= \
+            NEW_RELIC_REGION=STAGING \
+            NR_CLI_FLEET_ID= \
+            NEW_RELIC_AGENT_CONTROL_FLEET_ENABLED=false \
+            NEW_RELIC_CLI_LOG_LEVEL=debug \
+            /usr/local/bin/newrelic install -n agent-control --debug 2>&1 | tail -n 150 || true
           echo "newrelic exit: ${PIPESTATUS[0]}"
           echo "=== AC config dir"; sudo ls -la /etc/newrelic-agent-control/local-data/agent-control 2>&1 || true
           echo "=== CLI logs"
